@@ -167,13 +167,29 @@ export class ConsultantFormComponent {
 
       error: (error) => {
 
-        console.error('Resume parsing error:', error);
+  console.error('Resume parsing error:', error);
 
-        this.errorMessage =
-          error.error?.detail || 'Unable to parse resume';
+  if (error.status === 0) {
+    this.errorMessage =
+      'Unable to connect to server. Please check your internet connection.';
+  }
+  else if (error.status === 413) {
+    this.errorMessage =
+      'Resume file is too large. Please upload a smaller file.';
+  }
+  else if (error.status >= 500) {
+    this.errorMessage =
+      'Backend server error. Please try again later.';
+  }
+  else {
+    this.errorMessage =
+      error.error?.detail ||
+      error.message ||
+      'Unable to parse resume';
+  }
 
-        this.isLoading = false;
-      }
+  this.isLoading = false;
+}
 
     });
   }
