@@ -1,0 +1,226 @@
+
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="brand">
+      <div class="brand-icon">CV</div>
+      <div>
+        <h2>Talent<span>Flow</span></h2>
+        <p>CONSULTANT MANAGEMENT</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <span class="status-dot"></span>
+      <span>System Online</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Page Heading -->
+    <section class="page-heading">
+      <div>
+        <span class="eyebrow">RECRUITMENT WORKSPACE</span>
+        <h1>Resume Parser</h1>
+        <p>Upload a consultant resume and automatically extract their professional details.</p>
+      </div>
+
+      <div class="heading-icon">📄</div>
+    </section>
+
+    <!-- Upload Card -->
+    <section class="upload-card">
+
+      <div class="section-heading">
+        <div>
+          <h3>Upload Consultant Resume</h3>
+          <p>Let AI-assisted parsing extract information from your resume.</p>
+        </div>
+        <span class="step-label">STEP 01</span>
+      </div>
+
+      <div class="upload-area">
+
+        <div class="upload-icon">☁️</div>
+
+        <h3>Choose your resume</h3>
+
+        <p>Upload a PDF or DOCX file to get started</p>
+
+        <label class="choose-file-btn">
+          Browse Files
+          <input
+            type="file"
+            accept=".pdf,.docx"
+            (change)="onFileSelected($event)"
+          />
+        </label>
+
+        <div class="file-info" *ngIf="selectedFile">
+          <span class="file-icon">📄</span>
+
+          <div class="file-details">
+            <strong>{{ selectedFile.name }}</strong>
+            <small>{{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB</small>
+          </div>
+
+          <span class="file-check">✓</span>
+        </div>
+
+        <button
+          type="button"
+          class="parse-btn"
+          [disabled]="isLoading || !selectedFile"
+          (click)="parseResume()">
+
+          <span *ngIf="!isLoading">✨ Parse Resume</span>
+          <span *ngIf="isLoading">Parsing Resume...</span>
+
+        </button>
+
+        <p class="file-limit">Maximum file size: 5 MB</p>
+
+      </div>
+
+      <div class="success-alert" *ngIf="successMessage">
+        <span>✓</span>
+        {{ successMessage }}
+      </div>
+
+      <div class="error-alert" *ngIf="errorMessage">
+        <span>!</span>
+        {{ errorMessage }}
+      </div>
+
+    </section>
+
+    <!-- Consultant Form -->
+    <section class="details-card">
+
+      <div class="section-heading">
+        <div>
+          <h3>Consultant Information</h3>
+          <p>Review and update the extracted consultant details.</p>
+        </div>
+        <span class="step-label">STEP 02</span>
+      </div>
+
+      <form
+        [formGroup]="consultantForm"
+        (ngSubmit)="submitForm()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Consultant Name <span>*</span></label>
+            <input
+              type="text"
+              formControlName="consultantName"
+              placeholder="Enter full name"
+            />
+            <small *ngIf="consultantForm.get('consultantName')?.touched &&
+                          consultantForm.get('consultantName')?.invalid">
+              Consultant name is required.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Mobile Number <span>*</span></label>
+            <input
+              type="text"
+              formControlName="mobileNumber"
+              placeholder="Enter 10-digit mobile number"
+            />
+            <small *ngIf="consultantForm.get('mobileNumber')?.touched &&
+                          consultantForm.get('mobileNumber')?.invalid">
+              Enter a valid 10-digit mobile number.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>Age</label>
+            <input
+              type="number"
+              formControlName="age"
+              placeholder="Enter age"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Email Address <span>*</span></label>
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="example@email.com"
+            />
+            <small *ngIf="consultantForm.get('email')?.touched &&
+                          consultantForm.get('email')?.invalid">
+              Enter a valid email address.
+            </small>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Technical Skills <span>*</span></label>
+            <textarea
+              formControlName="technicalSkills"
+              placeholder="Java, Spring Boot, Angular, Python..."
+              rows="3">
+            </textarea>
+          </div>
+
+          <div class="form-group">
+            <label>State <span>*</span></label>
+            <input
+              type="text"
+              formControlName="state"
+              placeholder="Enter state"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Education <span>*</span></label>
+            <input
+              type="text"
+              formControlName="education"
+              placeholder="Enter qualification"
+            />
+          </div>
+
+        </div>
+
+        <div class="form-footer">
+
+          <p><span>*</span> Required fields</p>
+
+          <div class="action-buttons">
+
+            <button
+              type="button"
+              class="reset-btn"
+              (click)="resetForm()">
+              ↻ Reset
+            </button>
+
+            <button
+              type="submit"
+              class="submit-btn">
+              Submit Details →
+            </button>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <footer class="page-footer">
+      <p>TalentFlow Consultant Management System</p>
+      <p>Resume Parsing Workspace</p>
+    </footer>
+
+  </main>
+</div>
