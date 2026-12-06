@@ -9,7 +9,8 @@ import { ResumeParseResponse } from '../models/consultant.model';
 })
 export class ResumeService {
 
-  private apiUrl = 'http://localhost:8000/api/resume/parse';
+  //private apiUrl = 'http://localhost:8000/api/resume/parse';
+  private apiUrl = 'https://consultant-resume-parser-api.onrender.com/api/resume/parse';
 
   constructor(private http: HttpClient) {}
 

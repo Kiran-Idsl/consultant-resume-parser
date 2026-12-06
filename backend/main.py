@@ -8,7 +8,7 @@ app = FastAPI(title="Consultant Resume Parser API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
+    allow_origins=["http://localhost:4200", "https://consultant-resume-parser-frontend-5quhpbll8-tech-titans-d823.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
