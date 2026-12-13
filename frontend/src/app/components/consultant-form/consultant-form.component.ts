@@ -38,7 +38,7 @@ export class ConsultantFormComponent {
         '',
         [
           Validators.required,
-          Validators.pattern(/^[0-9]{10}$/)
+          Validators.pattern(/^(?:\+[1-9]\d{7,14}|[0-9]{7,15})$/)
         ]
       ],
 
